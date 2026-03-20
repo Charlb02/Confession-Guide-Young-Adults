@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="app">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>فحص الضمير — Examination of Conscience</title>
+<style>
+:root{--p:#6C3483;--pl:#9B59B6;--g:#1A7A4A;--gl:#27AE60;--a:#B7950B;--al:#F4D03F;--bg:#F9F6FF;--tx:#2C1254;--txl:#7F8C8D;--sh:0 4px 16px rgba(108,52,131,.12);--r:14px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);max-width:620px;margin:0 auto;padding:14px;}
+/* HEADER */
+.hdr{background:linear-gradient(135deg,#6C3483,#4A235A);border-radius:16px;padding:18px 16px 14px;margin-bottom:16px;color:#fff;text-align:center;position:relative;}
+.hdr h1{font-size:22px;margin-bottom:5px;}
+.hdr p{font-size:14px;opacity:.85;line-height:1.5;}
+.lang-row{display:flex;justify-content:center;gap:8px;margin-bottom:12px;}
+.lang-btn{background:rgba(255,255,255,.15);color:#fff;border:2px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
+.lang-btn.act{background:#fff;color:var(--p);border-color:#fff;}
+/* INTRO */
+.intro{background:#FDF9FF;border:2px solid #D7BDE2;border-radius:var(--r);padding:14px 16px;margin-bottom:14px;font-size:14px;line-height:1.8;color:#4A235A;}
+.intro strong{color:var(--p);display:block;margin-bottom:6px;font-size:15px;}
+.intro ol{padding-right:18px;padding-left:18px;}
+.intro li{margin-bottom:3px;}
+/* COUNTER */
+.counter{text-align:center;padding:10px 14px;font-size:14px;font-weight:700;color:var(--p);background:#EDE0F5;border-radius:10px;margin-bottom:14px;}
+/* SECTIONS */
+.section{margin-bottom:14px;border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.sec-title{display:flex;align-items:center;gap:8px;background:var(--p);color:#fff;padding:11px 14px;font-size:15px;font-weight:700;}
+.questions{background:#fff;border:2px solid #E8D5F0;border-top:none;border-radius:0 0 var(--r) var(--r);}
+.q-item{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border-bottom:1px solid #F4ECF7;cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent;}
+.q-item:last-child{border-bottom:none;}
+.q-item:active{background:#F9F0FF;}
+.q-check{width:24px;height:24px;border:2px solid #C9A0DC;border-radius:7px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .2s;font-size:15px;}
+.q-item.done .q-check{background:var(--p);border-color:var(--p);color:#fff;}
+.q-text{font-size:15px;line-height:1.6;flex:1;}
+.q-item.done .q-text{color:#aaa;text-decoration:line-through;}
+/* BUTTONS */
+.view-btn{display:block;width:100%;padding:15px;background:linear-gradient(135deg,var(--g),var(--gl));color:#fff;border:none;border-radius:var(--r);font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px;box-shadow:0 4px 16px rgba(26,122,74,.25);}
+.view-btn:active{opacity:.9;}
+.reset-btn{display:block;width:100%;padding:12px;background:#EDE0F5;color:var(--p);border:2px solid #D7BDE2;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:18px;}
+/* SUMMARY SCREEN */
+#scr-sum{display:none;}
+.sum-hdr{background:linear-gradient(135deg,var(--g),#0E5E33);border-radius:16px;padding:18px 16px 14px;margin-bottom:16px;color:#fff;text-align:center;}
+.sum-hdr h1{font-size:22px;margin-bottom:5px;}
+.sum-hdr p{font-size:14px;opacity:.85;}
+.sum-meta{background:#E9F7EF;border:2px solid #A9DFBF;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;text-align:center;font-size:15px;font-weight:700;color:#1A5C35;}
+.sum-empty{background:#fff;border-radius:var(--r);padding:24px;text-align:center;font-size:15px;color:var(--txl);box-shadow:var(--sh);}
+.sum-cat{background:#fff;border-radius:var(--r);margin-bottom:12px;overflow:hidden;box-shadow:var(--sh);}
+.sum-cat-title{background:var(--p);color:#fff;padding:10px 14px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:7px;}
+.sum-item{padding:10px 14px;font-size:15px;line-height:1.6;border-bottom:1px solid #F4ECF7;color:var(--tx);}
+.sum-item:last-child{border-bottom:none;}
+.sum-item::before{content:"• ";color:var(--p);font-weight:700;}
+/* STEPS */
+.steps-box{background:#fff;border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--sh);}
+.steps-box h3{font-size:16px;color:var(--p);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.step{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid #F4ECF7;}
+.step:last-child{border-bottom:none;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--p);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0;}
+.step-body{flex:1;}
+.step-title{font-size:15px;font-weight:700;color:var(--p);margin-bottom:2px;}
+.step-desc{font-size:14px;color:var(--tx);line-height:1.6;}
+/* PRAYER */
+.prayer-box{background:linear-gradient(135deg,#EDE0F5,#D7BDE2);border-radius:var(--r);padding:16px;margin-bottom:14px;}
+.prayer-box h3{font-size:16px;color:var(--p);margin-bottom:4px;display:flex;align-items:center;gap:7px;}
+.prayer-note{font-size:13px;color:#7D3C98;margin-bottom:12px;}
+.prayer-text{font-size:15px;line-height:2.1;color:#4A235A;font-style:italic;font-weight:600;}
+/* ACTION ROW */
+.sum-actions{display:flex;gap:10px;margin-bottom:20px;}
+.back-btn{flex:1;padding:12px;background:#EDE0F5;color:var(--p);border:2px solid #D7BDE2;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.print-btn{flex:1;padding:12px;background:var(--p);color:#fff;border:none;border-radius:var(--r);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+/* FOOTER */
+.footer{text-align:center;font-size:12px;color:#aaa;padding:8px;}
+/* LTR adjustments */
+[dir=ltr] .intro ol{padding-left:18px;padding-right:0;}
+[dir=ltr] .sum-item::before{margin-left:0;margin-right:0;}
+@media print{
+  .lang-row,.view-btn,.reset-btn,.back-btn,.print-btn,.counter{display:none!important;}
+  body{background:#fff;padding:0;}
+  .hdr,.sum-hdr,.sec-title,.sum-cat-title,.prayer-box{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  #scr-exam{display:none!important;}
+  #scr-sum{display:block!important;}
+}
+</style>
+</head>
+<body>
+
+<!-- EXAM SCREEN -->
+<div id="scr-exam">
+<div class="hdr">
+  <div class="lang-row">
+    <button class="lang-btn act" id="btn-ar" onclick="SL('ar')">العربية</button>
+    <button class="lang-btn" id="btn-en" onclick="SL('en')">English</button>
+  </div>
+  <h1>🔍 <span id="t-title"></span></h1>
+  <p id="t-subtitle"></p>
+</div>
+
+<div class="intro" id="intro-box">
+  <strong id="t-howTitle"></strong>
+  <ol>
+    <li id="t-how1"></li>
+    <li id="t-how2"></li>
+    <li id="t-how3"></li>
+    <li id="t-how4"></li>
+  </ol>
+</div>
+
+<div class="counter" id="counter"></div>
+<div id="cats-container"></div>
+
+<button class="view-btn" onclick="ShowSum()" id="t-viewBtn"></button>
+<button class="reset-btn" onclick="ResetAll()" id="t-resetBtn"></button>
+<div class="footer" id="t-footer"></div>
+</div>
+
+<!-- SUMMARY SCREEN -->
+<div id="scr-sum">
+<div class="sum-hdr">
+  <div class="lang-row">
+    <button class="lang-btn act" id="sbtn-ar" onclick="SL('ar')">العربية</button>
+    <button class="lang-btn" id="sbtn-en" onclick="SL('en')">English</button>
+  </div>
+  <h1>📋 <span id="t-sumTitle"></span></h1>
+  <p id="t-sumSubtitle"></p>
+</div>
+
+<div class="sum-meta" id="sum-meta"></div>
+<div id="summary-sins"></div>
+
+<!-- CONFESSION STEPS -->
+<div class="steps-box">
+  <h3>🚶 <span id="t-stepsTitle"></span></h3>
+  <div id="steps-container"></div>
+</div>
+
+<!-- PRAYER -->
+<div class="prayer-box">
+  <h3>🙏 <span id="t-prayTitle"></span></h3>
+  <p class="prayer-note" id="t-prayNote"></p>
+  <p class="prayer-text" id="prayer-text"></p>
+</div>
+
+<div class="sum-actions">
+  <button class="back-btn" onclick="ShowExam()" id="t-backBtn"></button>
+  <button class="print-btn" onclick="window.print()" id="t-printBtn"></button>
+</div>
+<div class="footer" id="t-footer2"></div>
+</div>
+
+<script>
+// ===== TRANSLATIONS =====
+const T = {
+  ar:{
+    title:'فحص الضمير — الشباب',
+    subtitle:'اجلس بهدوء، اطلب من الروح القدس أن ينير ضميرك، واقرأ كل سؤال بصدق أمام الله',
+    howTitle:'💡 كيف تستخدم هذا الفحص؟',
+    how1:'اقرأ كل سؤال بهدوء وأنت تفكّر أمام الله',
+    how2:'اضغط على السؤال إذا كنت أخطأتَ فيه ليُعلَّم بـ ✓',
+    how3:'بعد الانتهاء، اضغط "عرض قائمتي" للحصول على قائمة مرتّبة',
+    how4:'احمل القائمة معك إلى الاعتراف كمرجع',
+    viewBtn:'📋 عرض قائمتي للاعتراف',
+    resetBtn:'🔄 مسح كل العلامات',
+    sumTitle:'قائمة اعترافي',
+    sumSubtitle:'هذه هي الأشياء التي تحتاج الاعتراف بها',
+    backBtn:'← العودة لفحص الضمير',
+    printBtn:'🖨️ طباعة القائمة',
+    noSins:'لم تختر أيّ شيء بعد. ارجع وأكمل فحص ضميرك أولاً.',
+    metaSingle:'اخترتَ خطيئة واحدة للاعتراف بها',
+    metaMany:(n)=>`اخترتَ ${n} خطيئة للاعتراف بها`,
+    stepsTitle:'خطوات الاعتراف — خطوة بخطوة',
+    prayTitle:'فعل الندامة',
+    prayNote:'قلها بصدق وبقلب حقيقي بعد ذكر خطاياك للكاهن',
+    footer:'تطبيق التثبيت — إعداد للأسرار المقدسة',
+  },
+  en:{
+    title:'Examination of Conscience — Youth',
+    subtitle:'Sit quietly, ask the Holy Spirit to enlighten your conscience, and read each question honestly before God',
+    howTitle:'💡 How to use this examination?',
+    how1:'Read each question slowly while thinking before God',
+    how2:'Tap a question if you committed that sin to mark it ✓',
+    how3:'When done, press "View My List" for an organized list',
+    how4:'Bring the list with you to confession as a reference',
+    viewBtn:'📋 View My Confession List',
+    resetBtn:'🔄 Clear All Marks',
+    sumTitle:'My Confession List',
+    sumSubtitle:'These are the things you need to confess',
+    backBtn:'← Back to Examination',
+    printBtn:'🖨️ Print List',
+    noSins:"You haven't selected anything yet. Go back and complete your examination first.",
+    metaSingle:'You selected 1 sin to confess',
+    metaMany:(n)=>`You selected ${n} sins to confess`,
+    stepsTitle:'Steps for Confession — Step by Step',
+    prayTitle:'Act of Contrition',
+    prayNote:'Say this sincerely and from your heart after telling the priest your sins',
+    footer:'Confirmation App — Preparation for the Sacraments',
+  }
+};
+
+// ===== QUESTIONS DATA =====
+const CATS = [
+  {
+    icon:'🙏',
+    ar:'نحو الله',
+    en:'Toward God',
+    qs:[
+      {ar:'هل ذهبتُ إلى القداس كل أحد وفي الأعياد الدينية؟',en:'Did I go to Mass every Sunday and on holy days?'},
+      {ar:'هل شاركتُ في القداس بتركيز وانتباه، أم شرد ذهني وفكري؟',en:'Did I participate in Mass attentively, or did I daydream and get distracted?'},
+      {ar:'هل صلّيتُ كل يوم؟',en:'Did I pray every day?'},
+      
+      {ar:'هل تمرّدتُ على الله وعصيتُ وصاياه؟',en:'Did I rebel against God and disobey His commandments?'},
+      {ar:'هل أسأتُ استخدام اسم الله بالحلف الكاذب أو الكلام البذيء؟',en:"Did I misuse God's name through false oaths or offensive language?"},
+      
+      {ar:'هل شكرتُ يسوع لأنّه تجسّد ومات وقام من أجل خلاصي؟',en:'Did I thank Jesus for becoming man, dying and rising for my salvation?'},
+      {ar:'هل طلبتُ من الروح القدس مساعدتي على التغلّب على الخطيئة والتجربة؟',en:'Did I ask the Holy Spirit to help me overcome sin and temptation?'},
+    ]
+  },
+  {
+    icon:'👨‍👩‍👦',
+    ar:'نحو الوالدين والكبار',
+    en:'Toward Parents & Elders',
+    qs:[
+      {ar:'هل أطعتُ والديّ واحترمتهما وأجبتُ على طلباتهما بسرور؟',en:'Did I obey and respect my parents and respond to their requests willingly?'},
+      {ar:'هل أطعتُ معلّميّ واحترمتُ مَن هم في سلطة عليّ؟',en:'Did I obey my teachers and respect those in authority over me?'},
+      
+      
+      {ar:'هل ساعدتُ في أعمال البيت دون انتظار أن يُطلب منّي؟',en:'Did I help with household tasks without waiting to be asked?'},
+      {ar:'هل كنتُ متكبّراً وعنيداً في تعاملي مع الآخرين؟',en:'Was I arrogant or stubborn in my dealings with others?'},
+    ]
+  },
+  {
+    icon:'📚',
+    ar:'نحو دراستي ومسؤولياتي',
+    en:'Toward My Studies & Responsibilities',
+    qs:[
+      {ar:'هل أهملتُ واجباتي المدرسية أو مسؤولياتي في البيت؟',en:'Did I neglect my schoolwork or responsibilities at home?'},
+      {ar:'هل غششتُ في الامتحانات أو نقلتُ من زميلي دون إذنه؟',en:'Did I cheat on exams or copy from a classmate without permission?'},
+      {ar:'هل أضعتُ وقتي بإفراط على الهاتف والإنترنت والألعاب؟',en:'Did I waste excessive time on my phone, internet, or video games?'},
+      
+      
+      {ar:'هل نمتُ في وقت مناسب أم بقيتُ ساهراً دون سبب وجيه؟',en:'Did I sleep at a reasonable hour or stay up late without good reason?'},
+    ]
+  },
+  {
+    icon:'🤝',
+    ar:'نحو الآخرين',
+    en:'Toward Others',
+    qs:[
+      {ar:'هل كذبتُ على والديّ أو على أي شخص؟',en:'Did I lie to my parents or to anyone?'},
+      {ar:'هل اغتبتُ أحداً أو تكلّمتُ عنه بالسوء من وراء ظهره؟',en:'Did I gossip or speak badly about someone behind their back?'},
+      {ar:'هل افتريتُ على أحد أو قلتُ عنه كلاماً كاذباً؟',en:'Did I slander anyone or say false things about them?'},
+      {ar:'هل استهزأتُ بأحد أو أهنتُه بكلماتي؟',en:'Did I mock or insult anyone with my words?'},
+      {ar:'هل سرقتُ شيئاً؟ وإن فعلتُ، هل أعدتُه؟',en:'Did I steal anything? If so, did I return it?'},
+      
+      {ar:'هل طلبتُ المسامحة ممّن أسأتُ إليه؟',en:'Did I ask forgiveness from those I wronged?'},
+      {ar:'هل سامحتُ مَن أساء إليّ من قلبي؟',en:'Did I sincerely forgive those who wronged me?'},
+      {ar:'هل آذيتُ أحداً جسدياً أو رفضتُه وأقصيتُه؟',en:'Did I physically hurt anyone, or exclude and reject them?'},
+      {ar:'هل انجرفتُ خلف أصدقاء سيّئين وفعلتُ ما يفعلونه؟',en:'Did I follow bad friends and imitate their behavior?'},
+      
+    ]
+  },
+  {
+    icon:'💝',
+    ar:'نحو الطهارة',
+    en:'Toward Purity',
+    qs:[
+      {ar:'هل انشغل فكري بأخيلة أو صور غير نظيفة ولم أسعَ إلى طردها؟',en:'Did I dwell on impure thoughts or images instead of trying to dismiss them?'},
+      {ar:'هل نظرتُ إلى أشخاص بنظرة شهوانية وغير لائقة؟',en:'Did I look at people with lustful or impure eyes?'},
+      {ar:'هل شاهدتُ صوراً أو مقاطع إباحية أو محتوى جنسياً على الإنترنت؟',en:'Did I view pornographic images, videos, or sexual content online?'},
+      {ar:'هل تصرّفتُ بطريقة غير لائقة مع جسدي؟',en:'Did I act improperly with my own body?'},
+      {ar:'هل لمستُ أحداً أو سمحتُ لأحد بلمسي بطريقة غير لائقة؟',en:'Did I touch someone or allow someone to touch me in an improper way?'},
+      
+      {ar:'هل راسلتُ أحداً عبر الهاتف أو الإنترنت بطريقة غير نظيفة؟',en:'Did I message anyone via phone or internet in an impure way?'},
+    ]
+  },
+  {
+    icon:'🤔',
+    ar:'نحو قلبي وأفكاري',
+    en:'Toward My Heart & Thoughts',
+    qs:[
+      {ar:'هل حسدتُ أحداً على مظهره أو ممتلكاته أو نجاحه؟',en:'Did I envy anyone for their appearance, possessions, or success?'},
+      {ar:'هل غضبتُ وحملتُ ضغينة أو حقداً في قلبي؟',en:'Did I get angry and hold resentment or a grudge in my heart?'},
+      {ar:'هل كرهتُ أحداً أو تمنّيتُ له السوء في قلبي؟',en:'Did I hate anyone or wish them harm in my heart?'},
+      {ar:'هل كنتُ كثير الشكوى والتذمّر وعدم الرضى؟',en:'Was I constantly complaining, grumbling, and ungrateful?'},
+      {ar:'هل تكبّرتُ واعتقدتُ أنّي أفضل من الآخرين؟',en:'Was I proud and thought I was better than others?'},
+      {ar:'هل اشتغلتُ بالتنجيم أو قراءة الطالع أو الأشياء التي تشبهها؟',en:'Did I engage in astrology, horoscopes, fortune-telling, or similar practices?'},
+      {ar:'هل أهملتُ فعل الخير حين أمرني به ضميري؟',en:'Did I neglect to do good when my conscience urged me to?'},
+    ]
+  },
+];
+
+// ===== CONFESSION STEPS =====
+const STEPS = [
+  {
+    icon:'🚪',
+    ar:{title:'ادخل بتواضع',desc:'ادخل غرفة الاعتراف بهدوء وتواضع. أشعر أنّك تقترب من رحمة الله لا من عقابه.'},
+    en:{title:'Enter humbly',desc:'Enter the confessional calmly and humbly. Feel that you are approaching God\'s mercy, not His punishment.'}
+  },
+  {
+    icon:'✝️',
+    ar:{title:'ابدأ الاعتراف',desc:'أشِر بعلامة الصليب وقُل للكاهن: "باركني يا أبي لأنّي خطئتُ، وآخر اعترافي كان منذ ..."'},
+    en:{title:'Begin the confession',desc:'Make the sign of the cross and say: "Bless me, Father, for I have sinned. My last confession was ... ago."'}
+  },
+  {
+    icon:'📋',
+    ar:{title:'اذكر خطاياك',desc:'اذكر خطاياك بوضوح وببساطة، واحدة بعد الأخرى. ابدأ بالأثقل على قلبك. لا تخجل — الكاهن ملزم بالسرية التامة ولن يُخبر أحداً أبداً.'},
+    en:{title:'Confess your sins',desc:'Tell your sins clearly and simply, one by one. Start with what weighs most on your heart. Don\'t be ashamed — the priest is bound to absolute secrecy and will never tell anyone.'}
+  },
+  {
+    icon:'👂',
+    ar:{title:'استمع للكاهن',desc:'أنصت للكاهن باهتمام. قد يسألك أسئلة أو يعطيكَ توجيهاً ونصيحة — اقبل كلامه بتواضع وقلب مفتوح.'},
+    en:{title:'Listen to the priest',desc:'Pay careful attention to the priest. He may ask questions or offer guidance and advice — receive his words with humility and an open heart.'}
+  },
+  {
+    icon:'🎁',
+    ar:{title:'تقبّل الكفارة',desc:'تقبّل الكفارة التي يُعطيكَ إيّاها الكاهن بفرح وامتنان. غالباً بعض الصلوات. هي جزء من توبتك وشفائك.'},
+    en:{title:'Accept your penance',desc:'Accept the penance the priest gives you with joy and gratitude. Usually some prayers. It is part of your repentance and healing.'}
+  },
+  {
+    icon:'❤️',
+    ar:{title:'فعل الندامة',desc:'قل فعل الندامة بصدق ومن القلب. اشعر بكل كلمة وأنت تقولها.'},
+    en:{title:'Act of Contrition',desc:'Say the Act of Contrition sincerely and from your heart. Feel every word as you say it.'}
+  },
+  {
+    icon:'✨',
+    ar:{title:'الحلّ — المغفرة',desc:'الكاهن يمنحك مغفرة الله باسم المسيح. في تلك اللحظة، تُغسل كل خطاياك تماماً كأنّها لم تكن! هذه هي رحمة الله العظيمة.'},
+    en:{title:'Absolution — Forgiveness',desc:'The priest grants you God\'s forgiveness in the name of Christ. In that moment, all your sins are completely washed away as if they never happened! This is God\'s great mercy.'}
+  },
+  {
+    icon:'🌟',
+    ar:{title:'اشكر الله',desc:'بعد الاعتراف، اجلس في الكنيسة وأدِّ نسكك. اشكر الله على رحمته العظيمة وابدأ من جديد بقلب نظيف.'},
+    en:{title:'Give thanks to God',desc:'After confession, sit in the church and complete your penance. Thank God for His great mercy and begin again with a clean heart.'}
+  },
+];
+
+// ===== PRAYERS =====
+const PRAYERS = {
+  ar:'يا إلهي أنا نادمٌ من كل قلبي على إهانتي إيّاك لكوني في الخطيئة.\nقد أهنتُ وأغضبتُ إلهاً هكذا عظيماً وصالحاً محبوباً نظيرك،\nلذا من الآن وصاعداً أنا قاصدٌ بمعونتك الإلهية\nألّا أُغيظك، لأنّي أحبّك فوق كل شيء.',
+  en:'My God, I am sorry from all my heart\nfor having offended You, because You are so good\nand sin displeases You.\nWith Your divine help, I firmly resolve\nnever to offend You again,\nfor I love You above all things.'
+};
+
+// ===== STATE =====
+let LANG = 'ar';
+const TICKED = new Set();
+
+// ===== RENDER CATEGORIES =====
+function RC(){
+  const c = document.getElementById('cats-container');
+  c.innerHTML = CATS.map((cat,ci)=>`
+    <div class="section">
+      <div class="sec-title">${cat.icon} <span data-ci="${ci}">${cat[LANG]}</span></div>
+      <div class="questions">
+        ${cat.qs.map((q,qi)=>`
+          <div class="q-item${TICKED.has(ci+'-'+qi)?' done':''}" onclick="TQ(${ci},${qi},this)">
+            <div class="q-check">${TICKED.has(ci+'-'+qi)?'✓':''}</div>
+            <div class="q-text" data-ar="${q.ar.replace(/"/g,'&quot;')}" data-en="${q.en.replace(/"/g,'&quot;')}">${q[LANG]}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== TOGGLE QUESTION =====
+function TQ(ci,qi,el){
+  const key=ci+'-'+qi;
+  if(TICKED.has(key)){TICKED.delete(key);el.classList.remove('done');el.querySelector('.q-check').textContent='';}
+  else{TICKED.add(key);el.classList.add('done');el.querySelector('.q-check').textContent='✓';}
+  UC();
+}
+
+// ===== UPDATE COUNTER =====
+function UC(){
+  const total=CATS.reduce((s,c)=>s+c.qs.length,0);
+  const done=TICKED.size;
+  const c=document.getElementById('counter');
+  const t=T[LANG];
+  if(done===0) c.textContent = LANG==='ar'?'لم تختر أيّ شيء بعد — تصفّح الأسئلة بصدق 👇':"You haven't selected anything yet — browse the questions honestly 👇";
+  else if(done===total) c.textContent = LANG==='ar'?'✓ انتهيتَ من الفحص — اضغط لعرض قائمتك 🙏':'✓ Done! Press the button to view your list 🙏';
+  else c.textContent = LANG==='ar'?`✓ اخترتَ ${done} من ${total} — تابع القراءة 👇`:`✓ Selected ${done} of ${total} — keep reading 👇`;
+}
+
+// ===== SET LANGUAGE =====
+function SL(lang){
+  LANG=lang;
+  document.getElementById('app').lang=lang;
+  document.getElementById('app').dir=lang==='ar'?'rtl':'ltr';
+  ['btn-ar','sbtn-ar'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('act',lang==='ar');});
+  ['btn-en','sbtn-en'].forEach(id=>{const el=document.getElementById(id);if(el)el.classList.toggle('act',lang==='en');});
+  // Update static text
+  const t=T[lang];
+  const map={
+    't-title':t.title,'t-subtitle':t.subtitle,'t-howTitle':t.howTitle,
+    't-how1':t.how1,'t-how2':t.how2,'t-how3':t.how3,'t-how4':t.how4,
+    't-viewBtn':t.viewBtn,'t-resetBtn':t.resetBtn,
+    't-sumTitle':t.sumTitle,'t-sumSubtitle':t.sumSubtitle,
+    't-backBtn':t.backBtn,'t-printBtn':t.printBtn,
+    't-stepsTitle':t.stepsTitle,'t-prayTitle':t.prayTitle,'t-prayNote':t.prayNote,
+    't-footer':t.footer,'t-footer2':t.footer,
+  };
+  Object.entries(map).forEach(([id,val])=>{const el=document.getElementById(id);if(el)el.textContent=val;});
+  // Update question texts
+  document.querySelectorAll('.q-text').forEach(el=>{el.textContent=el.getAttribute('data-'+lang)||el.textContent;});
+  // Update section titles
+  document.querySelectorAll('.sec-title span[data-ci]').forEach(el=>{
+    const ci=parseInt(el.getAttribute('data-ci'));
+    el.textContent=CATS[ci][lang];
+  });
+  // Update steps
+  RS();
+  // Update prayer
+  document.getElementById('prayer-text').style.whiteSpace='pre-line';
+  document.getElementById('prayer-text').textContent=PRAYERS[lang];
+  UC();
+}
+
+// ===== RENDER STEPS =====
+function RS(){
+  const c=document.getElementById('steps-container');
+  c.innerHTML=STEPS.map((s,i)=>`
+    <div class="step">
+      <div class="step-num">${i+1}</div>
+      <div class="step-body">
+        <div class="step-title">${s.icon} ${s[LANG].title}</div>
+        <div class="step-desc">${s[LANG].desc}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== SHOW SUMMARY =====
+function ShowSum(){
+  const t=T[LANG];
+  const n=TICKED.size;
+  // Meta
+  const meta=document.getElementById('sum-meta');
+  if(n===0) meta.textContent=LANG==='ar'?'لم تختر أيّ خطيئة بعد':'No sins selected yet';
+  else if(n===1) meta.textContent=t.metaSingle;
+  else meta.textContent=t.metaMany(n);
+  // Sins by category
+  const sumDiv=document.getElementById('summary-sins');
+  if(n===0){
+    sumDiv.innerHTML=`<div class="sum-empty">${t.noSins}</div>`;
+  } else {
+    let html='';
+    CATS.forEach((cat,ci)=>{
+      const tq=cat.qs.filter((_,qi)=>TICKED.has(ci+'-'+qi));
+      if(tq.length===0) return;
+      html+=`<div class="sum-cat">
+        <div class="sum-cat-title">${cat.icon} ${cat[LANG]}</div>
+        ${tq.map(q=>`<div class="sum-item">${q[LANG]}</div>`).join('')}
+      </div>`;
+    });
+    sumDiv.innerHTML=html;
+  }
+  RS();
+  document.getElementById('prayer-text').style.whiteSpace='pre-line';
+  document.getElementById('prayer-text').textContent=PRAYERS[LANG];
+  document.getElementById('scr-exam').style.display='none';
+  document.getElementById('scr-sum').style.display='block';
+  window.scrollTo(0,0);
+}
+
+// ===== SHOW EXAM =====
+function ShowExam(){
+  document.getElementById('scr-sum').style.display='none';
+  document.getElementById('scr-exam').style.display='block';
+  window.scrollTo(0,0);
+}
+
+// ===== RESET =====
+function ResetAll(){
+  TICKED.clear();
+  document.querySelectorAll('.q-item').forEach(el=>{
+    el.classList.remove('done');
+    el.querySelector('.q-check').textContent='';
+  });
+  UC();
+}
+
+// ===== INIT =====
+RC();
+SL('ar');
+</script>
+</body>
+</html>
